@@ -5,6 +5,7 @@ script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 app_dir=$(dirname "$script_dir")
 release_dir=$app_dir/release64
 parts_dir=$(dirname "$app_dir")/fritzing-parts
+image=ghcr.io/sebastientrottiercegep/fritzing-wslg-builder:latest
 
 if [ ! -x "$release_dir/Fritzing" ]; then
     echo "Fritzing executable not found at $release_dir/Fritzing; run docker/build-wslg.sh first." >&2
@@ -24,5 +25,5 @@ docker run --rm -it \
     --env DISPLAY="${DISPLAY:-:0}" \
     --env QT_QPA_PLATFORM=xcb \
     --workdir /workspace/fritzing-app \
-    fritzing/wslg-builder \
+    "$image" \
     /workspace/fritzing-app/release64/Fritzing --parts /workspace/fritzing-parts

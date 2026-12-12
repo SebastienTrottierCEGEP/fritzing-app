@@ -22,10 +22,16 @@ cd fritzing-app
 sh docker/build-wslg.sh
 ```
 
-The first build downloads the container image and Qt and may take a while.
+The first build pulls the container image from GHCR and may take a while.
 The executable and build files are written to `./release64` inside the
 `fritzing-app` checkout on the WSL filesystem. The source tree and generated
 build files stay under `fritzing-app`.
+
+To build the image locally instead of pulling it from GHCR, run:
+
+```sh
+sh docker/build-wslg.sh --build-image
+```
 
 ## Run with WSLg
 
@@ -39,5 +45,5 @@ Fritzing creates `parts.db` in the parts checkout on first launch, so the
 script mounts `fritzing-parts` as writable.
 
 Keep the source and build directories on the WSL Linux filesystem rather than
-under `/mnt/c` for better build performance. Rebuild the image after changing
-the Qt or system dependency versions in `Dockerfile.wslg`.
+under `/mnt/c` for better build performance. Rebuild and publish the GHCR image
+after changing the Qt or system dependency versions in `Dockerfile.wslg`.
