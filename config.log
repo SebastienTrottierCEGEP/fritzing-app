@@ -1,0 +1,10 @@
+executing config test boost
++ cd /workspace/fritzing-app/config.tests/boost && /opt/Qt/6.8.3/gcc_64/bin/qmake  -spec /opt/Qt/6.8.3/gcc_64/mkspecs/linux-g++ "CONFIG -= qt debug_and_release app_bundle lib_bundle" /workspace/fritzing-app/config.tests/boost
+> Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+> Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+> If this causes problems, reconfigure your locale. See the locale(1) manual
+> for more information.
++ cd /workspace/fritzing-app/config.tests/boost && MAKEFLAGS= make
+> g++ -c -pipe -O2 -Wall -Wextra  -I. -I/opt/Qt/6.8.3/gcc_64/mkspecs/linux-g++ -o main.o main.cpp
+> g++ -Wl,-O1 -o boost  main.o      
+test boost succeeded
